@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Posture and Blood Pressure: Class Data 2024 to 2026</title>
+<style>
+:root{--bg:#c5d0c3;--body:#3a3a3a;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:#111}
+body{font:15px/1.45 Verdana,Geneva,"DejaVu Sans",system-ui,sans-serif;color:#1e1e1e}
+.stage{max-width:1240px;margin:0 auto;background:var(--bg);min-height:100vh;padding:18px 3% 28px}
+h1{font-weight:400;font-size:1.3rem;text-align:center;margin:0 0 4px}
+p.sub{text-align:center;margin:0 0 14px;font-size:.88rem;color:#3d443c}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:14px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.side{background:#d3dbd1;border:1px solid #9aa498;border-radius:4px;padding:10px}
+.phase{text-align:center;font:700 1.25rem Verdana,sans-serif;margin:2px 0 0}
+.clock{text-align:center;font-size:.85rem;color:#3d443c}
+svg{display:block;width:100%;height:auto}
+#cc{background:#d3dbd1;border:1px solid #9aa498;border-radius:4px;touch-action:none}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;font-size:.78rem;margin-top:8px}
+.readout div{background:#e3e8e0;border:1px solid #a7b0a5;border-radius:3px;padding:3px}
+.readout b{display:block;font-size:1.1rem}
+.chg{font-size:.75rem;font-weight:700}
+.up{color:#b3261e}.dn{color:#1f5fae}
+.bar{display:flex;gap:8px;align-items:center;margin:10px 0}
+.bar button{font:inherit;font-size:.9rem;padding:6px 14px;border:1px solid #888;border-radius:3px;background:linear-gradient(#f0f1ee,#cfd2cc);cursor:pointer}
+.bar button.on{font-weight:700;background:linear-gradient(#dfe2dc,#c4c9c1)}
+.bar input{flex:1;accent-color:#7d8a96}
+button:focus-visible,input:focus-visible{outline:3px solid #2a5fa8;outline-offset:2px}
+.notes{background:#e4e8e1;border:1px solid #9aa498;border-left:5px solid #2a5fa8;border-radius:4px;padding:10px 14px;min-height:8.5em}
+.notes h3{margin:0 0 6px;font-size:1rem}
+.notes ul{margin:0;padding-left:1.2em;font-size:.92rem;line-height:1.5}
+.notes li{animation:fade .6s ease both}
+.notes li:nth-child(2){animation-delay:.5s}.notes li:nth-child(3){animation-delay:1s}.notes li:nth-child(4){animation-delay:1.5s}.notes li:nth-child(5){animation-delay:2s}.notes li:nth-child(6){animation-delay:2.5s}.notes li:nth-child(7){animation-delay:3s}.notes li:nth-child(8){animation-delay:3.5s}.notes li:nth-child(9){animation-delay:4s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.notes li{animation:none}}
+.yrs{display:flex;justify-content:center;gap:6px;align-items:center;margin:-4px 0 12px;flex-wrap:wrap}.yrs button{font:inherit;font-size:.9rem;padding:5px 16px;border:1px solid #888;border-radius:3px;background:linear-gradient(#f0f1ee,#cfd2cc);cursor:pointer}.yrs button.on{font-weight:700;background:linear-gradient(#dfe2dc,#c4c9c1);box-shadow:inset 0 0 0 2px #2a5fa8}#nlab{font-size:.8rem;color:#3d443c;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="stage">
+<h1>Posture, exercise and blood pressure</h1>
+<p class="sub">Class experiment 2024, 2025 and 2026 combined: means of 35&ndash;37 groups. Press play to watch the person change posture as the cursor moves along the record.</p>
+<div class="wrap">
+  <div class="side">
+    <svg id="fig" viewBox="40 -14 390 444" role="img" aria-label="Person changing posture"></svg>
+    <div class="phase" id="phase">Sitting</div>
+    <div class="clock" id="clock">0 s</div>
+    <div class="readout" aria-live="polite">
+      <div>HR<b id="r_hr"></b><span class="chg" id="d_hr"></span></div>
+      <div>SBP<b id="r_sbp"></b><span class="chg" id="d_sbp"></span></div>
+      <div>DBP<b id="r_dbp"></b><span class="chg" id="d_dbp"></span></div>
+      <div>MAP<b id="r_map"></b><span class="chg" id="d_map"></span></div>
+      <div>PP<b id="r_pp"></b><span class="chg" id="d_pp"></span></div>
+      <div>TPR<b id="r_tpr"></b><span class="chg">schematic</span></div>
+    </div>
+    <div style="font-size:.72rem;color:#4a5248;margin-top:5px;text-align:center">HR in beats/min, pressures in mm Hg; arrows show change from the end of the previous phase (for legs raised: from the first legs-raised reading)</div>
+  </div>
+  <div>
+    <svg id="cc" viewBox="0 0 900 700" role="img" aria-label="HR, TPR, SBP, MAP, DBP and PP over 29 minutes"></svg>
+    <div class="bar">
+      <button id="play">&#9654; Play</button>
+      <input id="ct" type="range" min="0" max="1800" step="1" value="0" aria-label="Time (s)">
+      <button class="sp" data-v="0.5">0.5×</button><button class="sp on" data-v="1">1×</button><button class="sp" data-v="2">2×</button>
+    </div>
+    <div class="notes" id="notes"></div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+function el(tag,attrs,g){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);g.appendChild(e);return e}
+function lerp(a,b,u){return a+(b-a)*u}
+function ease(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2}
+function mid(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t)]}
+function add(a,b,k){return [a[0]+b[0]*k,a[1]+b[1]*k]}
+function unit(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return [dx/L,dy/L]}
+function el(tag,attrs,g){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);g.appendChild(e);return e}
+function poly(g,pts){return el('path',{d:'M'+pts.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z'},g)}
+function taper(g,A,B,wa,wb){var u=unit(A,B),n=[-u[1],u[0]];
+  poly(g,[add(A,n,wa/2),add(B,n,wb/2),add(B,n,-wb/2),add(A,n,-wa/2)]);
+  el('circle',{cx:A[0],cy:A[1],r:wa/2},g);el('circle',{cx:B[0],cy:B[1],r:wb/2},g);}
+function blob(g,c,rx,ry,ang){el('ellipse',{cx:c[0],cy:c[1],rx:rx,ry:ry,transform:'rotate('+ang+' '+c[0]+' '+c[1]+')'},g)}
+function deg(u){return Math.atan2(u[1],u[0])*57.2958}
+// ---- body part shapes, drawn in a local frame: axis from (0,0) to (0,L), front = +x
+function fmt(n){return n.toFixed(1)}
+function place(g,A,B,shape,flip){
+  var dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,th=Math.atan2(dy,dx)*57.2958-90;
+  el('path',{d:shape(L),transform:'translate('+fmt(A[0])+' '+fmt(A[1])+') rotate('+fmt(th)+')'+(flip?' scale(-1 1)':'')},g);
+}
+function torso(L){var k=L/122;function y(v){return fmt(v*k)}
+  return 'M7 '+y(-8)+'C19 '+y(-4)+' 24 '+y(14)+' 23 '+y(34)+'C22 '+y(52)+' 17 '+y(66)+' 17 '+y(80)+
+  'C17 '+y(96)+' 21 '+y(110)+' 18 '+y(126)+'C15 '+y(138)+' 6 '+y(146)+' -4 '+y(146)+
+  'C-16 '+y(146)+' -25 '+y(136)+' -25 '+y(118)+'C-25 '+y(104)+' -19 '+y(94)+' -17 '+y(82)+
+  'C-15 '+y(68)+' -18 '+y(50)+' -21 '+y(34)+'C-23 '+y(16)+' -19 '+y(-2)+' -7 '+y(-8)+'Z';}
+function neck(L){return 'M-8 -6L9 -6L10 '+fmt(L+8)+'L-10 '+fmt(L+8)+'Z'}
+function thigh(L){return 'M-21 -6C-24 '+fmt(L*0.25)+' -18 '+fmt(L*0.7)+' -14 '+fmt(L+4)+'C-10 '+fmt(L+14)+' 10 '+fmt(L+14)+' 14 '+fmt(L+2)+
+  'C18 '+fmt(L*0.75)+' 23 '+fmt(L*0.35)+' 21 '+fmt(L*0.05)+'C19 -14 -18 -16 -21 -6Z'}
+function shin(L){return 'M-13 -6C-17 '+fmt(L*0.15)+' -17 '+fmt(L*0.42)+' -11 '+fmt(L*0.68)+'C-8 '+fmt(L*0.82)+' -8 '+fmt(L*0.95)+' -8 '+fmt(L+2)+
+  'L7 '+fmt(L+2)+'C7 '+fmt(L*0.85)+' 10 '+fmt(L*0.5)+' 11 '+fmt(L*0.2)+'C12 '+fmt(L*0.05)+' 12 -6 10 -8C4 -12 -9 -12 -13 -6Z'}
+function uarm(L){return 'M-9 -4C-10 '+fmt(L*0.4)+' -8 '+fmt(L*0.8)+' -7 '+fmt(L+3)+'C-5 '+fmt(L+9)+' 6 '+fmt(L+9)+' 7 '+fmt(L+2)+'C9 '+fmt(L*0.6)+' 10 '+fmt(L*0.2)+' 8 -4C5 -12 -6 -12 -9 -4Z'}
+function farm(L){return 'M-7 -2C-7 '+fmt(L*0.4)+' -5 '+fmt(L*0.8)+' -4 '+fmt(L)+'L4 '+fmt(L)+'C5 '+fmt(L*0.7)+' 7 '+fmt(L*0.3)+' 7 -2C5 -9 -5 -9 -7 -2Z'}
+function hand(L){return 'M-5 -2C-6 5 -5 12 -2 16C0 19 4 19 5 15C6 11 6 5 5 -2C3 -5 -3 -5 -5 -2Z'}
+function head(){return 'M0 -25C14 -25 21 -16 20 -6L25 2C26 4 24 5 20 5C21 7 20 9 19 10C20 12 19 14 17 14C17 18 15 22 8 23C0 24 -8 23 -13 19C-21 13 -23 0 -20 -11C-17 -21 -9 -25 0 -25Z'}
+function foot(){return 'M-9 -10C-3 -12 6 -11 9 -7C16 -5 26 -2 30 3C31 6 30 8 27 8L-10 8C-13 4 -13 -6 -9 -10Z'}
+
+// ---------------- data (read off the class chart) ----------------
+var D={"t": [0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1260, 1320, 1380, 1440, 1500, 1560, 1620, 1700, 1760], "HR": [72.8, 73.9, 76.6, 75.7, 76.1, 69.6, 68.1, 67.5, 69.0, 68.7, 85.5, 81.0, 81.1, 81.4, 81.5, 68.4, 66.7, 64.1, 66.7, 67.2, 132.6, 90.8, 89.3, 86.8, 87.4, 87.7, 80.1, 82.5, 84.3], "SBP": [121.3, 118.9, 116.3, 117.1, 116.1, 116.2, 113.9, 111.6, 112.8, 112.3, 126.0, 117.1, 116.8, 116.9, 114.0, 114.5, 114.1, 111.6, 112.9, 112.7, 142.0, 140.5, 125.9, 121.6, 116.7, 113.1, 108.1, 109.5, 110.3], "DBP": [73.3, 72.7, 72.7, 72.1, 70.9, 65.0, 64.8, 64.0, 64.1, 64.5, 76.3, 74.3, 76.4, 77.1, 75.8, 65.9, 65.1, 64.0, 65.2, 64.5, 79.2, 69.2, 65.0, 63.9, 60.9, 60.8, 64.9, 63.0, 64.4], "MAP": [89.3, 88.1, 87.3, 87.1, 85.9, 82.1, 81.2, 79.8, 80.3, 80.4, 92.9, 88.6, 89.9, 90.4, 88.5, 82.1, 81.4, 79.8, 81.1, 80.6, 100.2, 93.0, 85.3, 83.1, 79.5, 78.2, 79.3, 78.5, 79.7], "PP": [48.0, 46.2, 43.5, 45.1, 45.3, 51.2, 49.1, 47.6, 48.7, 47.8, 49.7, 42.8, 40.4, 39.8, 38.2, 48.6, 49.0, 47.6, 47.6, 48.2, 62.8, 71.3, 60.9, 57.7, 55.8, 52.4, 43.2, 46.5, 45.9]};
+var SPLIT=D.t.indexOf(1620); // leg-raise points: only groups whose HR at 1760 s was above their HR at 1620 s
+var PH=[
+ {n:'Sitting',a:0,b:270,ic:'sit',tpr:79,notes:['Seated baseline.']},
+ {n:'Lying',a:270,b:570,ic:'lie',tpr:45,notes:['Sitting to supine is associated with \u2193 MAP due to \u2193 TPR (diminished vasoconstriction) and \u2193 DBP.','\u2191 VR \u2192 \u2191 SV (Frank\u2013Starling mechanism), so a lower heart rate is sufficient to maintain CO.']},
+ {n:'Standing',a:570,b:870,ic:'stand',tpr:110,notes:["\u2193 CVP due to gravity: blood shifts from the thoracic cavity to the lower extremities.", "\u2193 SV due to \u2193 venous return \u2192 \u2193 EDV.", "\u2193 CO due to \u2193 SV.", "BP: an initial, transient \u2193 (transient hypotension) because of the blood shift from the thorax to the legs.", "Baroreceptors detect the \u2193 in pressure and counteract it by inhibiting vagus (parasympathetic) activity and \u2191 sympathetic activity.", "\u2191 HR (baroreceptor-induced): here HR increases by about 15\u201320 beats/min.", "\u2191 TPR: baroreceptor-induced \u2191 in peripheral vasoconstriction of arterioles and veins, so DBP rises much more than SBP.", "\u2191 Venous tone in response to the \u2191 blood volume pooled in the legs by gravity.", "Result: BP is restored (MAP even sits above the supine value), but SV and PP stay low for the whole time upright."]},
+ {n:'Lying',a:870,b:1170,ic:'lie',tpr:45,notes:["Back to supine: blood returns from the legs to the thorax, so CVP, venous return and EDV rise.", "\u2191 SV and \u2191 CO back to supine levels (Frank\u2013Starling mechanism), so a lower heart rate is sufficient to maintain CO.", "Baroreceptor drive reverses: HR falls and TPR falls as the vasoconstriction is withdrawn, and DBP drops."]},
+ {n:'ex',a:1170,b:1290,ic:'step',tpr:10,notes:['The subject stands for a couple of minutes, then steps up and down for 2 min; readings are taken at the end (1260 s).','HR \u2191 due to \u2193 vagus nerve activity at the SA node.','SBP \u2191 more than DBP (\u2191 PP) due to the \u2191 inotropic effect on the heart (i.e. \u2191 SV).','\u2193 TPR, so DBP \u2191 not as much as SBP.']},
+ {n:'Lying',a:1290,b:1590,ic:'lie',tpr:43,notes:['\u2193 TPR \u2192 \u2193 DBP.','Left ventricular mechanoreceptors may be important in the reflex regulation of peripheral vascular tone.']},
+ {n:'Legs raised',a:1590,b:1800,ic:'legs',tpr:58,notes:['\u2191 intrathoracic venous pressure and central blood volume.','SV and CO \u2191 transiently by about 10%.']}
+];
+function phaseAt(t){var k=0;PH.forEach(function(p,j){if(t>=p.a)k=j});return k}
+function val(key,t){var n=D.t.length;if(t<=D.t[0])return D[key][0];if(t>=D.t[n-1])return D[key][n-1];for(var i=0;i<n-1;i++){if(t<=D.t[i+1]){if(i===SPLIT-1)return t<(D.t[i]+D.t[i+1])/2?D[key][i]:D[key][i+1];var u=(t-D.t[i])/(D.t[i+1]-D.t[i]);return lerp(D[key][i],D[key][i+1],u)}}}
+function tprAt(t){var k=phaseAt(t),p=PH[k],r=14;if(k>0&&t<p.a+r)return lerp(PH[k-1].tpr,p.tpr,(t-p.a+r)/(2*r));if(k<PH.length-1&&t>p.b-r)return lerp(p.tpr,PH[k+1].tpr,(t-p.b+r)/(2*r));return p.tpr}
+
+// ---------------- chart ----------------
+var svg=$('cc');function E(t,a,p){return el(t,a,p||svg)}
+var X0=80,X1=860,T1=1800,TL=1760;function X(t){return X0+(X1-X0)*t/T1}
+var P={hr:{y0:110,y1:250,lo:50,hi:150,ticks:[50,75,100,125,150]},bp:{y0:340,y1:540,lo:50,hi:150,ticks:[50,70,90,110,130,150]},pp:{y0:565,y1:660,lo:30,hi:80,ticks:[30,50,70]}};
+function Y(pn,v){var q=P[pn];return q.y1-(v-q.lo)/(q.hi-q.lo)*(q.y1-q.y0)}
+var tprY0=270,tprY1=320;function TY(v){return tprY1-v/120*(tprY1-tprY0)}
+var defs=E('defs',{});var cp=el('clipPath',{id:'rev'},defs);var cr=el('rect',{x:0,y:0,width:X0,height:700},cp);
+var bg=E('g',{});
+PH.forEach(function(ph,i){var x0=X(ph.a),x1=X(ph.b);
+  ph.hl=el('rect',{x:x0,y:6,width:x1-x0,height:654,fill:'#2a5fa8',opacity:0},bg);
+  ph.box=E('rect',{x:x0+2,y:8,width:x1-x0-4,height:26,fill:'#f4f6f2',stroke:'#555','stroke-width':1});
+  E('text',{x:(x0+x1)/2,y:26,'text-anchor':'middle','font-size':ph.n.length>8?11:13,'font-weight':700,fill:'#111'}).textContent=ph.n;
+  icon(ph.ic,(x0+x1)/2,70);
+  if(i>0)E('line',{x1:x0,y1:40,x2:x0,y2:660,stroke:'#7a8278','stroke-dasharray':'5 5'});});
+function icon(k,cx,cy){var g=E('g',{stroke:'#111','stroke-width':2.5,fill:'none','stroke-linecap':'round'});
+  if(k==='sit'){el('circle',{cx:cx-4,cy:cy-24,r:5,fill:'#111'},g);el('path',{d:'M'+(cx-6)+' '+(cy-18)+'L'+(cx-8)+' '+(cy+2)+'L'+(cx+10)+' '+(cy+2)+'L'+(cx+10)+' '+(cy+18)+'M'+(cx-14)+' '+(cy-10)+'L'+(cx-14)+' '+(cy+18)},g)}
+  if(k==='lie'){el('path',{d:'M'+(cx-30)+' '+(cy+10)+'L'+(cx+24)+' '+(cy+10),'stroke-width':2},g);el('path',{d:'M'+(cx-24)+' '+(cy+10)+'Q'+(cx-2)+' '+(cy-6)+' '+(cx+16)+' '+(cy+8)+'Z',fill:'#111'},g);el('circle',{cx:cx+22,cy:cy+6,r:5,fill:'#111'},g)}
+  if(k==='stand'){el('circle',{cx:cx+3,cy:cy-26,r:5,fill:'#111'},g);el('path',{d:'M'+(cx+2)+' '+(cy-20)+'Q'+(cx-10)+' '+(cy-6)+' '+(cx-2)+' '+(cy+4)+'Z',fill:'#111'},g);el('path',{d:'M'+(cx-2)+' '+(cy+2)+'L'+(cx-6)+' '+(cy+22)+'L'+(cx+2)+' '+(cy+22)},g)}
+  if(k==='step'){el('rect',{x:cx-2,y:cy+12,width:16,height:10,fill:'#111',stroke:'none'},g);el('circle',{cx:cx-6,cy:cy-26,r:5,fill:'#111'},g);el('path',{d:'M'+(cx-7)+' '+(cy-20)+'L'+(cx-8)+' '+(cy+2)+'L'+(cx-12)+' '+(cy+22)+'M'+(cx-8)+' '+(cy+2)+'L'+(cx+2)+' '+(cy+4)+'L'+(cx+4)+' '+(cy+12)},g)}
+  if(k==='legs'){el('circle',{cx:cx-22,cy:cy+8,r:5,fill:'#111'},g);el('path',{d:'M'+(cx-16)+' '+(cy+8)+'L'+(cx+6)+' '+(cy+8)+'L'+(cx+18)+' '+(cy-10)+'L'+(cx+22)+' '+(cy-12)+'M'+(cx-26)+' '+(cy+14)+'L'+(cx+4)+' '+(cy+14)+'L'+(cx+18)+' '+(cy-4)},g)}}
+function axis(pn,label){var q=P[pn];
+  q.ticks.forEach(function(v){var y=Y(pn,v);E('line',{x1:X0,y1:y,x2:X1,y2:y,stroke:'#b9c3b7'});E('text',{x:X0-6,y:y+4,'text-anchor':'end','font-size':11,fill:'#222'}).textContent=v});
+  E('text',{x:16,y:(q.y0+q.y1)/2,'font-size':15,'font-weight':700,fill:'#111',transform:'rotate(-90 16 '+((q.y0+q.y1)/2)+')','text-anchor':'middle'}).textContent=label;}
+axis('hr','HR');axis('bp','BP');axis('pp','PP');
+E('text',{x:14,y:(tprY0+tprY1)/2+4,'font-size':13,'font-weight':700,fill:'#2e7d5b'}).textContent='TPR';
+E('text',{x:X1,y:tprY0-6,'text-anchor':'end','font-size':10,fill:'#555'}).textContent='TPR: schematic, no scale';
+[0,300,600,900,1200,1500,1800].forEach(function(t){E('text',{x:X(t),y:680,'text-anchor':'middle','font-size':11,fill:'#222'}).textContent=t});
+E('text',{x:(X0+X1)/2,y:697,'text-anchor':'middle','font-size':11,fill:'#222'}).textContent='Time (s)';
+[['SBP','#111'],['MAP','#2e6db4'],['DBP','#3d7d1f']].forEach(function(l,i){E('text',{x:X1-150+i*52,y:P.bp.y0+12,'font-size':12,'font-weight':700,fill:l[1]}).textContent=l[0]});
+E('rect',{x:X(1600),y:96,width:X(1800)-X(1600),height:12,fill:'#fff3c4',stroke:'#b39b3a','stroke-width':0.8});E('text',{x:(X(1600)+X(1800))/2,y:105.5,'text-anchor':'middle','font-size':9,fill:'#5a4a10'}).textContent='11 groups';
+var ppBase=E('line',{x1:X0,x2:X1,stroke:'#111','stroke-dasharray':'6 4','stroke-width':1.3});
+// revealed layer
+var R=E('g',{'clip-path':'url(#rev)'});
+var tp=[];PH.forEach(function(ph,i){var r=14;tp.push([X(ph.a+(i?r:0)),TY(ph.tpr)],[X(ph.b-(i<PH.length-1?r:0)),TY(ph.tpr)])});
+function seg(key,pn,i0,i1){var q=[];for(var i=i0;i<=i1;i++)q.push(X(D.t[i])+' '+Y(pn,D[key][i]));return 'M'+q.join('L')}
+function series(key,pn,col,mk){{el('path',{d:seg(key,pn,0,SPLIT-1),fill:'none',stroke:col,'stroke-width':2.2},R);el('path',{d:seg(key,pn,SPLIT,D.t.length-1),fill:'none',stroke:col,'stroke-width':2.2},R)}
+  D.t.forEach(function(t,i){var x=X(t),y=Y(pn,D[key][i]);
+    if(mk==='c')el('circle',{cx:x,cy:y,r:5,fill:key==='DBP'?'#3d7d1f':'#111'},R);
+    if(mk==='tri')el('path',{d:'M'+x+' '+(y-6)+'L'+(x+6)+' '+(y+5)+'L'+(x-6)+' '+(y+5)+'Z',fill:'#7a8a3a',stroke:'#111','stroke-width':1.5},R);
+    if(mk==='sq')el('rect',{x:x-4,y:y-4,width:8,height:8,fill:'#e07a30'},R);});}
+function renderData(){
+  R.innerHTML='';
+  el('path',{d:'M'+tp.map(function(q){return q.join(' ')}).join('L'),fill:'none',stroke:'#2e7d5b','stroke-width':2.5},R);
+  [[0,SPLIT-1],[SPLIT,D.t.length-1]].forEach(function(r){var a=D.t[r[0]],b=D.t[r[1]];
+    el('path',{d:'M'+X(a)+' '+Y('pp',30)+'L'+seg('PP','pp',r[0],r[1]).slice(1)+'L'+X(b)+' '+Y('pp',30)+'Z',fill:'#ed7d31'},R);
+    el('path',{d:seg('PP','pp',r[0],r[1]),fill:'none',stroke:'#2e6db4','stroke-width':2},R);});
+  series('HR','hr','#111','c');series('SBP','bp','#111','tri');series('MAP','bp','#2e6db4','sq');series('DBP','bp','#3d7d1f','c');
+  var base=(D.PP[0]+D.PP[1]+D.PP[2]+D.PP[3]+D.PP[4])/5;ppBase.setAttribute('y1',Y('pp',base));ppBase.setAttribute('y2',Y('pp',base));
+}
+renderData();
+// cursor with live dots
+var cur=E('line',{x1:X0,y1:40,x2:X0,y2:660,stroke:'#c8321f','stroke-width':2});
+var dots={};[['HR','hr','#c8321f'],['SBP','bp','#c8321f'],['MAP','bp','#c8321f'],['DBP','bp','#c8321f'],['PP','pp','#c8321f']].forEach(function(d){dots[d[0]]=E('circle',{r:6.5,fill:'none',stroke:d[2],'stroke-width':2.5})});
+var tdot=E('circle',{r:5,fill:'#c8321f'});
+
+// ---------------- person ----------------
+var K={
+ supine:{hd:[84,316],nk:[108,320],sh:[124,322],hp:[246,324],kn:[318,324],an:[386,326],to:[392,298],el:[178,328],ha:[234,328]},
+ recline:{hd:[132,214],nk:[150,236],sh:[160,250],hp:[226,322],kn:[300,330],an:[358,398],to:[384,402],el:[190,296],ha:[232,316]},
+ sit:{hd:[176,118],nk:[180,146],sh:[182,160],hp:[178,282],kn:[262,284],an:[262,398],to:[290,404],el:[190,224],ha:[228,258]},
+ rise:{hd:[226,128],nk:[214,154],sh:[208,166],hp:[168,272],kn:[234,306],an:[226,402],to:[254,408],el:[238,222],ha:[274,248]},
+ stand:{hd:[204,68],nk:[200,96],sh:[200,110],hp:[198,232],kn:[202,320],an:[198,404],to:[228,404],el:[200,172],ha:[208,228]},
+ legs:{hd:[84,316],nk:[108,320],sh:[124,322],hp:[246,324],kn:[272,244],an:[294,162],to:[266,166],el:[178,328],ha:[234,328]}
+};
+var PT=[[0,'sit'],[270,'sit'],[284,'recline'],[298,'supine'],[570,'supine'],[582,'recline'],[594,'sit'],[603,'rise'],[615,'stand'],[870,'stand'],[880,'rise'],[889,'sit'],[899,'recline'],[910,'supine'],[1170,'supine'],[1175,'recline'],[1180,'sit'],[1184,'rise'],[1190,'stand'],[1272,'stand'],[1276,'rise'],[1280,'sit'],[1285,'recline'],[1292,'supine'],[1590,'supine'],[1605,'legs'],[1800,'legs']];
+function pose(t){for(var i=0;i<PT.length-1;i++){if(t<=PT[i+1][0]){var a=K[PT[i][1]],b=K[PT[i+1][1]],u=ease((t-PT[i][0])/((PT[i+1][0]-PT[i][0])||1)),o={};for(var k in a)o[k]=[lerp(a[k][0],b[k][0],u),lerp(a[k][1],b[k][1],u)];o._n=u<.5?PT[i][1]:PT[i+1][1];return o}}var o=Object.assign({},K.legs);o._n='legs';return o}
+var fig=$('fig');
+var floor=el('line',{x1:40,y1:414,x2:430,y2:414,stroke:'#6f786d','stroke-width':2},fig);
+var couch=el('g',{fill:'#9a8a6a'},fig);el('rect',{x:60,y:340,width:350,height:12,rx:4},couch);el('rect',{x:72,y:352,width:10,height:62},couch);el('rect',{x:388,y:352,width:10,height:62},couch);
+var chair=el('g',{fill:'none',stroke:'#7b6a4a','stroke-width':6,'stroke-linecap':'round'},fig);el('path',{d:'M150 300H262M156 300V412M256 300V412M150 300V160'},chair);
+var wedge=el('path',{d:'M268 340L352 340L318 176L302 176Z',fill:'#b7a37c'},fig);
+var stepBox=el('rect',{x:214,y:372,width:96,height:42,fill:'#9a8a6a',stroke:'#6f6040','stroke-width':2,rx:2,opacity:0},fig);
+var farG=el('g',{fill:'#5c5c5c'},fig);
+var body=el('g',{fill:'var(--body)'},fig);
+var armO=el('g',{fill:'#1c1c1c',stroke:'#1c1c1c','stroke-width':3,'stroke-linejoin':'round'},fig);
+var armG=el('g',{fill:'#4f4f4f'},fig);
+var exT=0;
+function drawPerson(t,now){
+  var P=pose(t);
+  // step-up / step-down while standing
+  var far=null;
+  var ex=Math.max(0,Math.min(1,(t-1215)/5))*Math.max(0,Math.min(1,(1268-t)/5));
+  stepBox.setAttribute('opacity',Math.max(0,Math.min(1,(t-1200)/8))*Math.max(0,Math.min(1,(1286-t)/8)));
+  if(ex>0){
+    var S=K.stand,sh=function(o,dx,dy){var r={};for(var k in o)r[k]=[o[k][0]+dx,o[k][1]+dy];return r};
+    var UP=sh(S,45,-40),MID=sh(S,22,-14);MID.kn=[262,276];MID.an=[268,350];MID.to=[296,350];MID.el=[222,170];MID.ha=[248,212];
+    var c=((now/1000)/1.15)%1,seq=[[0,S],[0.2,MID],[0.35,UP],[0.5,UP],[0.65,MID],[0.85,S],[1,S]],A,B,u;
+    for(var i=0;i<seq.length-1;i++){if(c<=seq[i+1][0]){A=seq[i][1];B=seq[i+1][1];u=ease((c-seq[i][0])/(seq[i+1][0]-seq[i][0]));break}}
+    for(var k in S){var q=[lerp(A[k][0],B[k][0],u),lerp(A[k][1],B[k][1],u)];P[k]=[lerp(P[k][0],q[0],ex),lerp(P[k][1],q[1],ex)]}
+    // far (support) leg lags behind: its foot leaves the floor later and lands later
+    var c2=(c+0.82)%1,A2,B2,u2;
+    for(var i=0;i<seq.length-1;i++){if(c2<=seq[i+1][0]){A2=seq[i][1];B2=seq[i+1][1];u2=ease((c2-seq[i][0])/(seq[i+1][0]-seq[i][0]));break}}
+    var an2=[lerp(A2.an[0],B2.an[0],u2)-6,lerp(A2.an[1],B2.an[1],u2)];
+    an2=[lerp(P.an[0],an2[0],ex),lerp(P.an[1],an2[1],ex)];
+    far={hp:P.hp,an:an2,to:[an2[0]+30,an2[1]]};
+  }
+  var lying=(P.hp[1]>300&&P.sh[0]<150)?1:0, sitting=(P._n==='sit')?1:0;
+  couch.setAttribute('opacity',P.sh[0]<170&&P.sh[1]>230?1:0);
+  chair.setAttribute('opacity',sitting);
+  wedge.setAttribute('opacity',Math.max(0,Math.min(1,(t-1590)/15)));
+  body.innerHTML='';farG.innerHTML='';var g=body;
+  if(far){var L1=88,L2=84,dx=far.an[0]-far.hp[0],dy=far.an[1]-far.hp[1],d=Math.min(L1+L2-0.5,Math.hypot(dx,dy)),
+    a1=Math.atan2(dy,dx),cA=(L1*L1+d*d-L2*L2)/(2*L1*d),th=a1-Math.acos(Math.max(-1,Math.min(1,cA))),
+    kn=[far.hp[0]+L1*Math.cos(th),far.hp[1]+L1*Math.sin(th)];
+    place(farG,far.hp,kn,thigh);place(farG,kn,far.an,shin);
+    el('path',{d:foot(),transform:'translate('+fmt(far.an[0])+' '+fmt(far.an[1])+')'},farG);}
+
+  place(g,P.hp,P.kn,thigh);place(g,P.kn,P.an,shin);
+  var fu=unit(P.an,P.to),fn=[-fu[1],fu[0]],flip=(fn[0]*(P.kn[0]-P.an[0])+fn[1]*(P.kn[1]-P.an[1]))>0;
+  el('path',{d:foot(),transform:'translate('+fmt(P.an[0])+' '+fmt(P.an[1])+') rotate('+fmt(Math.atan2(fu[1],fu[0])*57.2958)+')'+(flip?' scale(1 -1)':'')},g);
+  place(g,P.sh,P.hp,torso);place(g,mid(P.hd,P.nk,0.55),P.sh,neck);
+  var hx=unit(P.nk,P.hd);el('path',{d:head(),transform:'translate('+fmt(P.hd[0])+' '+fmt(P.hd[1])+') rotate('+fmt(Math.atan2(hx[1],hx[0])*57.2958+90)+')'},g);
+  var hu=unit(P.el,P.ha);[armO,armG].forEach(function(G){G.innerHTML='';place(G,P.sh,P.el,uarm);place(G,P.el,P.ha,farm);place(G,P.ha,add(P.ha,hu,15),hand);});
+}
+
+// ---------------- update ----------------
+var T=0,last=-1;
+function chg(id,v,ref){var d=Math.round(v-ref),e=$(id);if(Math.abs(d)<2){e.textContent='';return}e.textContent=(d>0?'\u2191 ':'\u2193 ')+Math.abs(d);e.className='chg '+(d>0?'up':'dn')}
+function update(now){
+  var t=T,x=X(Math.min(t,T1));
+  cr.setAttribute('width',x);cur.setAttribute('x1',x);cur.setAttribute('x2',x);
+  var tc=Math.min(t,TL);
+  [['HR','hr'],['SBP','bp'],['MAP','bp'],['DBP','bp'],['PP','pp']].forEach(function(d){var c=dots[d[0]];c.setAttribute('cx',X(tc));c.setAttribute('cy',Y(d[1],val(d[0],tc)))});
+  tdot.setAttribute('cx',x);tdot.setAttribute('cy',TY(tprAt(t)));
+  var k=phaseAt(t);
+  ['HR','SBP','DBP','MAP','PP'].forEach(function(key){$('r_'+key.toLowerCase()).textContent=Math.round(val(key,tc))});
+  var ref=k>0?Math.max(0,PH[k].a-20):0;
+  // leg raise: change is measured from the first leg-raise reading (1620 s), the baseline for that activity
+  var legs=PH[k].n==='Legs raised';if(legs)ref=D.t[SPLIT];
+  ['HR','SBP','DBP','MAP','PP'].forEach(function(key){if(k===0||(legs&&tc<=D.t[SPLIT])){$('d_'+key.toLowerCase()).textContent='';return}chg('d_'+key.toLowerCase(),val(key,tc),val(key,ref))});
+  var tv=tprAt(t);$('r_tpr').textContent=tv>90?'high':tv>60?'normal':tv>30?'lower':'low';
+  $('clock').textContent=Math.round(t)+' s  ('+Math.floor(t/60)+' min '+Math.round(t%60)+' s)';
+  if(k!==last){last=k;PH.forEach(function(ph,j){ph.hl.setAttribute('opacity',j===k?0.08:0);ph.box.setAttribute('fill',j===k?'#ffe9a8':'#f4f6f2')});
+    $('phase').textContent=PH[k].n==='ex'?'Exercise: step up / step down':PH[k].n;
+    $('notes').innerHTML='<h3>'+(PH[k].n==='ex'?'Exercise: step up / step down':PH[k].n)+'</h3><ul>'+PH[k].notes.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';}
+  $('ct').value=Math.round(t);
+  drawPerson(t,now||performance.now());
+}
+// ---------------- controls ----------------
+var playing=false,speed=1,prev=null,RATE=1800/60; // full record in 60 s at 1x
+function loop(now){
+  if(playing){if(prev!==null)T+= (now-prev)/1000*RATE*speed;prev=now;if(T>=T1){T=T1;setPlay(false)}}
+  update(now);
+  var exNow=T>1210&&T<1274;
+  if(playing||exNow)requestAnimationFrame(loop);else rafOn=false;
+}
+var rafOn=false;function kick(){if(!rafOn){rafOn=true;requestAnimationFrame(loop)}}
+function setPlay(p){playing=p;prev=null;$('play').innerHTML=p?'&#10074;&#10074; Pause':'&#9654; Play';if(p){if(T>=T1)T=0;kick()}}
+$('play').onclick=function(){setPlay(!playing)};
+$('ct').addEventListener('input',function(){setPlay(false);T=+this.value;update();kick()});
+function fromEvt(e){var r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*900;return Math.max(0,Math.min(T1,(vx-X0)/(X1-X0)*T1))}
+svg.addEventListener('pointerdown',function(e){setPlay(false);T=fromEvt(e);update();kick();svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',function(e){if(e.buttons){T=fromEvt(e);update();kick()}});
+document.querySelectorAll('.sp').forEach(function(b){b.onclick=function(){speed=+b.dataset.v;document.querySelectorAll('.sp').forEach(function(x){x.classList.toggle('on',x===b)})}});
+update();
+})();
+</script>
+</body>
+</html>
